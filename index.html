@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Sajid Mohammad</title>
-<meta name="description" content="Sajid Mohammad, Computer Vision and AI/ML Engineer and PhD researcher at Auckland University of Technology. Real-time AI that detects people, falls and defects, from raw data to edge devices.">
+<meta name="description" content="Sajid Mohammad, Computer Vision and AI/ML Engineer and PhD researcher at Auckland University of Technology. Real-time AI that recognises human activity and detects falls and defects, from raw data to edge devices.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -33,7 +33,7 @@
     <div>
       <h1>Sajid Mohammad</h1>
       <p class="role">Computer Vision and <span>AI/ML</span> Engineer</p>
-      <p class="sum">I build real-time AI that detects people, falls and defects, from raw camera and sensor data to models running on GPUs and edge devices.</p>
+      <p class="sum">I build real-time AI that recognises human activity and detects falls and defects, from raw camera and sensor data to models running on GPUs and edge devices.</p>
       <p class="cred"><span>PhD researcher at Auckland University of Technology.</span> <span>Previously at Cisco and Texas Instruments.</span></p>
       <div class="links">
         <a class="main" href="mailto:sajidmohammad68@gmail.com?subject=Resume%20request">Request resume</a>
@@ -49,7 +49,7 @@
   <section id="about">
     <div class="wrap about">
       <h2>About</h2>
-      <p>I am a software engineer specialising in AI, machine learning and computer vision, and a PhD researcher at Auckland University of Technology. My research develops AI-driven smart-floor and multi-sensor systems for healthcare monitoring. I work across the full stack, from Python data pipelines and models to C/C++ inference modules and firmware. Before my PhD I built software and firmware at Cisco, Texas Instruments and other R&amp;D teams.</p>
+      <p>I take AI projects from raw data to deployed models. I work with greyscale and RGB images, video, 2D and 3D data, and raw sensor streams. My PhD research at Auckland University of Technology develops AI-driven smart-floor and multi-sensor systems that recognise human activities and detect falls for healthcare monitoring. Before my PhD, I spent over five years building software and firmware at Cisco, Texas Instruments and other R&amp;D teams. That lets me work across the full stack, from Python data pipelines and models to C/C++ inference modules and firmware.</p>
     </div>
   </section>
   <section id="education" class="alt">
@@ -84,6 +84,37 @@
       <h2>Featured AI projects</h2>
       <p class="note">The pictures are illustrations, not project output.</p>
       <article class="card">
+        <img src="images/activity-recognition.svg" width="640" height="400" alt="Illustration: a person walking, standing, sitting, holding a yoga pose and lying down, with the floor tiles lit under each">
+        <div>
+          <h3>Smart-floor human activity recognition (HAR)</h3>
+          <p class="tools">PyTorch, TensorFlow, LSTM/GRU/TCN, SVM, XGBoost, Random Forest</p>
+          <dl>
+            <dt>Problem</dt><dd>Recognise what a person is doing on the floor, from single poses to patterns and sequences of activities.</dd>
+            <dt>Activities</dt><dd>Walking, standing, sitting, lying, holding poses such as yoga, and changes between them, such as standing to walking.</dd>
+            <dt>Method</dt><dd>Temporal deep-learning models that learn movement patterns over time, benchmarked against classical baselines (SVM, XGBoost and Random Forest).</dd>
+            <dt>Dataset</dt><dd>Synchronised capacitive floor, camera, radar, thermopile, IMU and PIR recordings.</dd>
+            <dt>Result</dt><dd>Real-time pipelines for activity recognition, with models evaluated on accuracy, precision, recall and F1-score.</dd>
+            <dt>My role</dt><dd>PhD researcher: built the data pipelines, and trained and evaluated the models.</dd>
+          </dl>
+          <a href="mailto:sajidmohammad68@gmail.com?subject=Project%3A%20Smart-floor%20human%20activity%20recognition%20%28HAR%29">Ask about this project</a>
+        </div>
+      </article>
+      <article class="card">
+        <img src="images/smart-floor.svg" width="640" height="400" alt="Illustration: capacitive floor tiles lit up where a person has fallen">
+        <div>
+          <h3>AI-driven smart-floor fall detection for healthcare</h3>
+          <p class="tools">PyTorch, TensorFlow, LSTM/GRU/TCN, sensor fusion</p>
+          <dl>
+            <dt>Problem</dt><dd>Detect falls on a capacitive floor for healthcare monitoring, in both static and dynamic forms.</dd>
+            <dt>Method</dt><dd>Capacitive floor sensing with temporal deep-learning models, and early, feature-level and late sensor fusion.</dd>
+            <dt>Dataset</dt><dd>Capacitive floor recordings, synchronised with camera, radar, thermopile, IMU and PIR sensors.</dd>
+            <dt>Result</dt><dd>A working multi-sensor system, with each fusion strategy compared against single-sensor baselines.</dd>
+            <dt>My role</dt><dd>PhD researcher: developed the smart-floor and multi-sensor system.</dd>
+          </dl>
+          <a href="mailto:sajidmohammad68@gmail.com?subject=Project%3A%20AI-driven%20smart-floor%20fall%20detection%20for%20healthcare">Ask about this project</a>
+        </div>
+      </article>
+      <article class="card">
         <img src="images/multi-camera-tracking.svg" width="640" height="400" alt="Illustration: one person in a detection box in three camera views">
         <div>
           <h3>Real-time multi-camera person detection and tracking</h3>
@@ -96,21 +127,6 @@
             <dt>My role</dt><dd>Fine-tuned the detectors and built the pipeline.</dd>
           </dl>
           <a href="mailto:sajidmohammad68@gmail.com?subject=Project%3A%20Real-time%20multi-camera%20person%20detection%20and%20tracking">Ask about this project</a>
-        </div>
-      </article>
-      <article class="card">
-        <img src="images/smart-floor.svg" width="640" height="400" alt="Illustration: floor tiles lit up where a person has fallen">
-        <div>
-          <h3>AI-driven smart-floor fall detection for healthcare</h3>
-          <p class="tools">PyTorch, TensorFlow, LSTM/GRU/TCN, sensor fusion</p>
-          <dl>
-            <dt>Problem</dt><dd>Recognise human activity and detect falls for healthcare monitoring.</dd>
-            <dt>Method</dt><dd>Temporal deep-learning models with early, feature-level and late sensor fusion.</dd>
-            <dt>Dataset</dt><dd>Synchronised capacitive floor, camera, radar, thermopile, IMU and PIR recordings.</dd>
-            <dt>Result</dt><dd>A working multi-sensor system, with each fusion strategy compared against single-sensor baselines.</dd>
-            <dt>My role</dt><dd>PhD researcher: developed the smart-floor and multi-sensor system.</dd>
-          </dl>
-          <a href="mailto:sajidmohammad68@gmail.com?subject=Project%3A%20AI-driven%20smart-floor%20fall%20detection%20for%20healthcare">Ask about this project</a>
         </div>
       </article>
       <article class="card">
@@ -260,9 +276,10 @@
     <div class="wrap">
       <h2>Technical skills</h2>
       <dl class="skills">
+        <div class="types"><dt>Data types</dt><dd><ul><li>Greyscale images</li><li>RGB images</li><li>2D and 3D data</li><li>Video</li><li>Time series</li><li>Raw sensor data</li></ul></dd></div>
         <div><dt>Languages</dt><dd>Python, C, C++, MATLAB</dd></div>
         <div><dt>ML frameworks</dt><dd>PyTorch, TensorFlow, Keras, scikit-learn, XGBoost</dd></div>
-        <div><dt>Computer vision</dt><dd>OpenCV, YOLO, RT-DETR, Faster R-CNN, SSD, object detection and tracking, segmentation, optical flow, multi-camera calibration</dd></div>
+        <div><dt>Computer vision</dt><dd>OpenCV, YOLO, RT-DETR, Faster R-CNN, SSD, object detection and tracking, human activity recognition (HAR), fall and anomaly detection, segmentation, optical flow, multi-camera calibration</dd></div>
         <div><dt>Deep learning and AI</dt><dd>CNNs, Vision Transformers, LSTM/GRU, TCNs, autoencoders, GNNs, vision-language models (LLaVA, GPT-4V), RL agents</dd></div>
         <div><dt>Model deployment</dt><dd>ONNX, ONNX Runtime, TensorRT, CUDA, cuDNN, TFLite for MCUs, quantisation and pruning</dd></div>
         <div><dt>MLOps and tools</dt><dd>Docker, Ansible, Linux/Bash, Git/GitHub, CI/CD, MLflow, AutoML, pytest, Jupyter</dd></div>
