@@ -8,7 +8,7 @@
 
 I design, train and deploy real-time computer vision and deep-learning models for detection, tracking, defect inspection and activity recognition.
 
-[Resume](resume/Sajid_Mohammad_Resume.pdf) · [LinkedIn](https://www.linkedin.com/in/sajid-m-415118156/) · [GitHub](https://github.com/sajid0093466) · [Email](mailto:sajidmohammad68@gmail.com)
+[Request resume](mailto:sajidmohammad68@gmail.com?subject=Resume%20request) · [LinkedIn](https://www.linkedin.com/in/sajid-m-415118156/) · [GitHub](https://github.com/sajid0093466) · [Email](mailto:sajidmohammad68@gmail.com)
 
 </div>
 
@@ -128,3 +128,5 @@ Publications under review at *IEEE Sensors Journal*.
 ## Contact
 
 Auckland, New Zealand · [sajidmohammad68@gmail.com](mailto:sajidmohammad68@gmail.com) · [LinkedIn](https://www.linkedin.com/in/sajid-m-415118156/)
+
+My resume is available on request. Please email me with your name and organisation.
