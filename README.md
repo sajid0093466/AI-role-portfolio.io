@@ -4,9 +4,11 @@
 
 # Sajid Mohammad
 
-**Computer Vision and AI Engineer**
+**Computer Vision and AI/ML Engineer**
 
-I design, train and deploy real-time computer vision and deep-learning models for detection, tracking, defect inspection and activity recognition.
+I build real-time AI that detects people, falls and defects, from raw camera and sensor data to models running on GPUs and edge devices.
+
+PhD researcher at Auckland University of Technology. Previously at Cisco and Texas Instruments.
 
 [Request resume](mailto:sajidmohammad68@gmail.com?subject=Resume%20request) · [LinkedIn](https://www.linkedin.com/in/sajid-m-415118156/) · [GitHub](https://github.com/sajid0093466) · [Email](mailto:sajidmohammad68@gmail.com)
 
