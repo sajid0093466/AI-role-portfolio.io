@@ -24,21 +24,6 @@ I am a software engineer specialising in AI, machine learning and computer visio
 | 2017 – 2019 | **M.Tech, Power Electronics and Drives Systems Engineering** | Vellore Institute of Technology (VIT), India |
 | 2012 – 2016 | **B.Tech, Electronics and Communication Engineering** | Shri Mata Vaishno Devi University (SMVDU), Jammu, India |
 
-## Technical skills
-
-<img src="images/badges/python.svg" height="28" alt="Python"> <img src="images/badges/cpp.svg" height="28" alt="C++"> <img src="images/badges/pytorch.svg" height="28" alt="PyTorch"> <img src="images/badges/tensorflow.svg" height="28" alt="TensorFlow"> <img src="images/badges/opencv.svg" height="28" alt="OpenCV"> <img src="images/badges/tensorrt.svg" height="28" alt="TensorRT"> <img src="images/badges/docker.svg" height="28" alt="Docker">
-
-| Area | Skills |
-| :--- | :--- |
-| **Languages** | Python, C, C++, MATLAB |
-| **ML frameworks** | PyTorch, TensorFlow, Keras, scikit-learn, XGBoost |
-| **Computer vision** | OpenCV, YOLO, RT-DETR, Faster R-CNN, SSD, object detection and tracking, segmentation, optical flow, multi-camera calibration |
-| **Deep learning and AI** | CNNs, Vision Transformers, LSTM/GRU, TCNs, autoencoders, GNNs, vision-language models (LLaVA, GPT-4V), RL agents |
-| **Model deployment** | ONNX, ONNX Runtime, TensorRT, CUDA, cuDNN, TFLite for MCUs, quantisation and pruning |
-| **MLOps and tools** | Docker, Ansible, Linux/Bash, Git/GitHub, CI/CD, MLflow, AutoML, pytest, Jupyter |
-| **Data and signals** | NumPy, SciPy, pandas, Kalman, Butterworth, FIR and IIR filters, FFT analysis, sensor feature engineering |
-| **Embedded** | STM32 / ARM Cortex-M, ESP32, Raspberry Pi, FreeRTOS, I2C, SPI, UART, CAN |
-
 ## Featured AI projects
 
 The pictures are illustrations, not project output.
@@ -104,6 +89,21 @@ _Jun 2018 – May 2019_
 _Jul 2016 – Jul 2017_
 
 - Performed mixed-signal ASIC verification, including noise and frequency-response analysis.
+
+## Technical skills
+
+<img src="images/badges/python.svg" height="28" alt="Python"> <img src="images/badges/cpp.svg" height="28" alt="C++"> <img src="images/badges/pytorch.svg" height="28" alt="PyTorch"> <img src="images/badges/tensorflow.svg" height="28" alt="TensorFlow"> <img src="images/badges/opencv.svg" height="28" alt="OpenCV"> <img src="images/badges/tensorrt.svg" height="28" alt="TensorRT"> <img src="images/badges/docker.svg" height="28" alt="Docker">
+
+| Area | Skills |
+| :--- | :--- |
+| **Languages** | Python, C, C++, MATLAB |
+| **ML frameworks** | PyTorch, TensorFlow, Keras, scikit-learn, XGBoost |
+| **Computer vision** | OpenCV, YOLO, RT-DETR, Faster R-CNN, SSD, object detection and tracking, segmentation, optical flow, multi-camera calibration |
+| **Deep learning and AI** | CNNs, Vision Transformers, LSTM/GRU, TCNs, autoencoders, GNNs, vision-language models (LLaVA, GPT-4V), RL agents |
+| **Model deployment** | ONNX, ONNX Runtime, TensorRT, CUDA, cuDNN, TFLite for MCUs, quantisation and pruning |
+| **MLOps and tools** | Docker, Ansible, Linux/Bash, Git/GitHub, CI/CD, MLflow, AutoML, pytest, Jupyter |
+| **Data and signals** | NumPy, SciPy, pandas, Kalman, Butterworth, FIR and IIR filters, FFT analysis, sensor feature engineering |
+| **Embedded** | STM32 / ARM Cortex-M, ESP32, Raspberry Pi, FreeRTOS, I2C, SPI, UART, CAN |
 
 ## Publications
 
