@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en-NZ">
+<head>
+<meta charset="utf-8">
+<title>Sajid Mohammad</title>
+<meta name="description" content="Sajid Mohammad, Computer Vision and AI Engineer and PhD researcher at Auckland University of Technology. Real-time detection, tracking, activity recognition and edge deployment.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@700&family=Red+Hat+Text:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<nav aria-label="Main">
+  <div class="wrap">
+    <strong>Sajid Mohammad</strong>
+    <div>
+      <a href="#about">About</a>
+      <a href="#skills">Skills</a>
+      <a href="#projects">Projects</a>
+      <a href="#experience">Experience</a>
+      <a href="#education">Education</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </div>
+</nav>
+<header>
+  <div class="wrap">
+    <div>
+      <h1>Sajid Mohammad</h1>
+      <p class="role">Computer Vision and AI Engineer</p>
+      <p class="sum">I design, train and deploy real-time computer vision and deep-learning models for detection, tracking, defect inspection and activity recognition.</p>
+      <div class="links">
+        <a class="main" href="resume/Sajid_Mohammad_Resume.pdf">Resume</a>
+        <a href="https://www.linkedin.com/in/sajid-m-415118156/">LinkedIn</a>
+        <a href="https://github.com/sajid0093466">GitHub</a>
+        <a href="mailto:sajidmohammad68@gmail.com">Email</a>
+      </div>
+    </div>
+    <div class="photo"><img src="images/sajid-mohammad.jpg" width="640" height="640" alt="Portrait of Sajid Mohammad"></div>
+  </div>
+</header>
+<main id="main">
+  <section id="about">
+    <div class="wrap about">
+      <h2>About</h2>
+      <p>I am a software engineer specialising in AI, machine learning and computer vision, and a PhD researcher at Auckland University of Technology. My research develops AI-driven smart-floor and multi-sensor systems for healthcare monitoring. I work across the full stack, from Python data pipelines and models to C/C++ inference modules and firmware. Before my PhD I built software and firmware at Cisco, Texas Instruments and other R&amp;D teams.</p>
+    </div>
+  </section>
+  <section id="skills" class="alt">
+    <div class="wrap">
+      <h2>Technical skills</h2>
+      <dl class="skills">
+        <div><dt>Languages</dt><dd>Python, C, C++, MATLAB</dd></div>
+        <div><dt>ML frameworks</dt><dd>PyTorch, TensorFlow, Keras, scikit-learn, XGBoost</dd></div>
+        <div><dt>Computer vision</dt><dd>OpenCV, YOLO, RT-DETR, Faster R-CNN, SSD, object detection and tracking, segmentation, optical flow, multi-camera calibration</dd></div>
+        <div><dt>Deep learning and AI</dt><dd>CNNs, Vision Transformers, LSTM/GRU, TCNs, autoencoders, GNNs, vision-language models (LLaVA, GPT-4V), RL agents</dd></div>
+        <div><dt>Model deployment</dt><dd>ONNX, ONNX Runtime, TensorRT, CUDA, cuDNN, TFLite for MCUs, quantisation and pruning</dd></div>
+        <div><dt>MLOps and tools</dt><dd>Docker, Ansible, Linux/Bash, Git/GitHub, CI/CD, MLflow, AutoML, pytest, Jupyter</dd></div>
+        <div><dt>Data and signals</dt><dd>NumPy, SciPy, pandas, Kalman, Butterworth, FIR and IIR filters, FFT analysis, sensor feature engineering</dd></div>
+        <div><dt>Embedded</dt><dd>STM32 / ARM Cortex-M, ESP32, Raspberry Pi, FreeRTOS, I2C, SPI, UART, CAN</dd></div>
+      </dl>
+    </div>
+  </section>
+  <section id="projects">
+    <div class="wrap">
+      <h2>Featured AI projects</h2>
+      <p class="note">The pictures are illustrations, not project output.</p>
+      <article class="card">
+        <img src="images/multi-camera-tracking.svg" width="640" height="400" alt="Illustration: one person in a detection box in three camera views">
+        <div>
+          <h3>Real-time multi-camera person detection and tracking</h3>
+          <p class="tools">Python, YOLO, RT-DETR, OpenCV, PyTorch, ONNX, TensorRT</p>
+          <dl>
+            <dt>Problem</dt><dd>Detect and track people across several camera streams in real time.</dd>
+            <dt>Method</dt><dd>Fine-tuned YOLO and RT-DETR detectors inside a multithreaded OpenCV capture and tracking pipeline.</dd>
+            <dt>Dataset</dt><dd>Multi-camera video.</dd>
+            <dt>Result</dt><dd>A real-time pipeline, optimised with ONNX and TensorRT for GPU and edge inference.</dd>
+            <dt>My role</dt><dd>Fine-tuned the detectors and built the pipeline.</dd>
+          </dl>
+          <a href="mailto:sajidmohammad68@gmail.com?subject=Project%3A%20Real-time%20multi-camera%20person%20detection%20and%20tracking">Ask about this project</a>
+        </div>
+      </article>
+      <article class="card">
+        <img src="images/smart-floor.svg" width="640" height="400" alt="Illustration: floor tiles lit up where a person has fallen">
+        <div>
+          <h3>AI-driven smart-floor fall detection for healthcare</h3>
+          <p class="tools">PyTorch, TensorFlow, LSTM/GRU/TCN, sensor fusion</p>
+          <dl>
+            <dt>Problem</dt><dd>Recognise human activity and detect falls for healthcare monitoring.</dd>
+            <dt>Method</dt><dd>Temporal deep-learning models with early, feature-level and late sensor fusion.</dd>
+            <dt>Dataset</dt><dd>Synchronised capacitive floor, camera, radar, thermopile, IMU and PIR recordings.</dd>
+            <dt>Result</dt><dd>A working multi-sensor system, with each fusion strategy compared against single-sensor baselines.</dd>
+            <dt>My role</dt><dd>PhD researcher: developed the smart-floor and multi-sensor system.</dd>
+          </dl>
+          <a href="mailto:sajidmohammad68@gmail.com?subject=Project%3A%20AI-driven%20smart-floor%20fall%20detection%20for%20healthcare">Ask about this project</a>
+        </div>
+      </article>
+      <article class="card">
+        <img src="images/defect-detection.svg" width="640" height="400" alt="Illustration: a surface crack located on a car brake disc">
+        <div>
+          <h3>Automotive manufacturing defect detection</h3>
+          <p class="tools">Python, deep learning, image processing</p>
+          <dl>
+            <dt>Problem</dt><dd>Find and classify defective parts in car manufacturing.</dd>
+            <dt>Method</dt><dd>Image processing and deep-learning models for detection and classification.</dd>
+            <dt>Dataset</dt><dd>Car-manufacturing images covering many types of defective parts.</dd>
+            <dt>Result</dt><dd>Trained models that detect and classify defects.</dd>
+            <dt>My role</dt><dd>Prepared, labelled and analysed the data, and trained the models.</dd>
+          </dl>
+          <a href="mailto:sajidmohammad68@gmail.com?subject=Project%3A%20Automotive%20manufacturing%20defect%20detection">Ask about this project</a>
+        </div>
+      </article>
+      <article class="card">
+        <img src="images/vision-language-agent.svg" width="640" height="400" alt="Illustration: a scene passing through vision models to an RL agent that responds">
+        <div>
+          <h3>Vision-language and agentic healthcare monitoring</h3>
+          <p class="tools">LLaVA, GPT-4V-class models, RL agents</p>
+          <dl>
+            <dt>Problem</dt><dd>Understand a scene and respond to anomalies in healthcare monitoring.</dd>
+            <dt>Method</dt><dd>Large multimodal models combined with classical vision models and RL decision loops.</dd>
+            <dt>Dataset</dt><dd>Multi-sensor healthcare monitoring streams.</dd>
+            <dt>Result</dt><dd>An integrated pipeline for scene understanding, activity recognition and adaptive anomaly response.</dd>
+            <dt>My role</dt><dd>Integrated the models and designed the agent decision loops.</dd>
+          </dl>
+          <a href="mailto:sajidmohammad68@gmail.com?subject=Project%3A%20Vision-language%20and%20agentic%20healthcare%20monitoring">Ask about this project</a>
+        </div>
+      </article>
+      <article class="card">
+        <img src="images/sensor-platform.svg" width="640" height="400" alt="Illustration: a desktop app plotting five synchronised sensor channels">
+        <div>
+          <h3>Multi-sensor data acquisition and visualisation platform</h3>
+          <p class="tools">Python GUI, serial and network I/O, multiprocessing</p>
+          <dl>
+            <dt>Problem</dt><dd>Record many different sensors and cameras together, in sync.</dd>
+            <dt>Method</dt><dd>A Python desktop application with serial and network interfaces, multiprocessing and live plots.</dd>
+            <dt>Dataset</dt><dd>Radar, thermopile, capacitive, IMU and PIR sensors, plus cameras.</dd>
+            <dt>Result</dt><dd>One tool that connects, configures, streams, records and labels, then exports training-ready datasets.</dd>
+            <dt>My role</dt><dd>Designed and built the application.</dd>
+          </dl>
+          <a href="mailto:sajidmohammad68@gmail.com?subject=Project%3A%20Multi-sensor%20data%20acquisition%20and%20visualisation%20platform">Ask about this project</a>
+        </div>
+      </article>
+    </div>
+  </section>
+  <section id="experience" class="alt">
+    <div class="wrap">
+      <h2>Experience</h2>
+      <article class="job">
+        <p>Dec 2023 – Present</p>
+        <div>
+          <h3>AI Research Engineer</h3>
+          <p class="org">AUT AI Lab, Auckland University of Technology, New Zealand</p>
+          <ul>
+            <li>Built complete image and video analytics pipelines, from raw data collection to deployed models.</li>
+            <li>Trained YOLO and RT-DETR detectors, and CNN, Vision Transformer and temporal models for activity, fall and anomaly detection.</li>
+            <li>Optimised models with ONNX, TensorRT and CUDA, reaching real-time performance on edge devices.</li>
+            <li>Delivered models used in commercial deployment.</li>
+          </ul>
+        </div>
+      </article>
+      <article class="job">
+        <p>Dec 2023 – Present</p>
+        <div>
+          <h3>PhD Research Scholar: AI and Computer Vision</h3>
+          <p class="org">Auckland University of Technology (AUT), New Zealand</p>
+          <ul>
+            <li>Built synchronised acquisition and annotation pipelines for video, radar, thermopile, capacitive, IMU, PIR and motion-capture data.</li>
+            <li>Benchmarked LSTM, GRU and TCN models against SVM, XGBoost and Random Forest baselines.</li>
+            <li>Evaluated vision-language models for scene understanding and sensor-grounded activity recognition.</li>
+            <li>Kept experiments reproducible with Git, Docker, Ansible, MLflow and pytest.</li>
+          </ul>
+        </div>
+      </article>
+      <article class="job">
+        <p>Feb 2024 – Present</p>
+        <div>
+          <h3>Teaching Assistant and Peer Mentor</h3>
+          <p class="org">Auckland University of Technology (AUT), New Zealand</p>
+          <ul>
+            <li>Taught image processing and object detection, from classical OpenCV methods to YOLO, Faster R-CNN and SSD.</li>
+            <li>Ran labs in C, object-oriented Python and Java, and CCNA-level networking.</li>
+          </ul>
+        </div>
+      </article>
+      <h3 class="earlier">Software and firmware engineering</h3>
+      <article class="job">
+        <p>May 2023 – May 2024</p>
+        <div>
+          <h3>Senior Firmware Research Engineer</h3>
+          <p class="org">AlmaScience, Lisbon, Portugal</p>
+          <ul>
+            <li>Built sensor-fusion prototypes on ESP32 and Raspberry Pi for medical and life-science applications.</li>
+            <li>Wrote embedded C/C++ firmware feeding real-time data into Python machine-learning pipelines.</li>
+          </ul>
+        </div>
+      </article>
+      <article class="job">
+        <p>Dec 2021 – May 2023</p>
+        <div>
+          <h3>Product Firmware: Silicon One NPI</h3>
+          <p class="org">Cisco Systems R&amp;D, Bangalore, India</p>
+          <ul>
+            <li>Led cross-functional new product introduction for Cisco Silicon One ASICs, from P0 through P4.</li>
+            <li>Ran Agile workflows across firmware, test and manufacturing, and supported reliability analysis (FMEA).</li>
+          </ul>
+        </div>
+      </article>
+      <article class="job">
+        <p>May 2019 – Dec 2021</p>
+        <div>
+          <h3>Senior Firmware Engineer</h3>
+          <p class="org">Brandenburg UK Pvt. Ltd., Bangalore, India</p>
+          <ul>
+            <li>Developed RTOS-based C firmware for STM32 with real-time sensor acquisition and signal processing.</li>
+            <li>Automated sensor validation with Python and C/C++ tools, reducing manual bench-test effort.</li>
+          </ul>
+        </div>
+      </article>
+      <article class="job">
+        <p>Jun 2018 – May 2019</p>
+        <div>
+          <h3>Embedded Hardware Engineer</h3>
+          <p class="org">Brandenburg UK Pvt. Ltd., Bangalore, India</p>
+          <ul>
+            <li>Developed STM32F4 firmware with USB, SPI, I2C, CAN and UART interfaces.</li>
+          </ul>
+        </div>
+      </article>
+      <article class="job">
+        <p>Jul 2016 – Jul 2017</p>
+        <div>
+          <h3>IC Design and Verification Engineer</h3>
+          <p class="org">Texas Instruments, Florida, USA</p>
+          <ul>
+            <li>Performed mixed-signal ASIC verification, including noise and frequency-response analysis.</li>
+          </ul>
+        </div>
+      </article>
+    </div>
+  </section>
+  <section id="education">
+    <div class="wrap">
+      <h2>Education</h2>
+      <article class="job">
+        <p>2023 – Dec 2026</p>
+        <div>
+          <h3>PhD, Engineering, Computer and Mathematical Sciences</h3>
+          <p class="org">Auckland University of Technology (AUT), New Zealand</p>
+          <p>AI and Electronic Engineering: smart-floor capacitive sensor systems for healthcare.</p>
+        </div>
+      </article>
+      <article class="job">
+        <p>2017 – 2019</p>
+        <div>
+          <h3>M.Tech, Computer Science and Electronics Engineering</h3>
+          <p class="org">Vellore Institute of Technology (VIT), India</p>
+        </div>
+      </article>
+      <article class="job">
+        <p>2012 – 2016</p>
+        <div>
+          <h3>B.Tech, Electronics and Communication Engineering</h3>
+          <p class="org">Shri Mata Vaishno Devi University (SMVDU), Jammu, India</p>
+        </div>
+      </article>
+    </div>
+  </section>
+</main>
+<footer id="contact">
+  <div class="wrap">
+    <h2>Contact</h2>
+    <p>Based in Auckland, New Zealand. The best way to reach me is email: <a href="mailto:sajidmohammad68@gmail.com">sajidmohammad68@gmail.com</a></p>
+    <div class="links">
+      <a class="main" href="mailto:sajidmohammad68@gmail.com">Email me</a>
+      <a href="https://www.linkedin.com/in/sajid-m-415118156/">LinkedIn</a>
+      <a href="https://github.com/sajid0093466">GitHub</a>
+      <a href="resume/Sajid_Mohammad_Resume.pdf">Resume</a>
+    </div>
+    <small>Last updated December 2026</small>
+  </div>
+</footer>
+</body>
+</html>
