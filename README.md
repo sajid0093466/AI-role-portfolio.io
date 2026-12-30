@@ -102,7 +102,7 @@ _Jul 2016 – Jul 2017_
 | Years | Degree | University |
 | :--- | :--- | :--- |
 | 2023 – Dec 2026 | **PhD, Engineering, Computer and Mathematical Sciences**<br>AI and Electronic Engineering: smart-floor capacitive sensor systems for healthcare. | Auckland University of Technology (AUT), New Zealand |
-| 2017 – 2019 | **M.Tech, Computer Science and Electronics Engineering** | Vellore Institute of Technology (VIT), India |
+| 2017 – 2019 | **M.Tech, Power Electronics and Drives Systems Engineering** | Vellore Institute of Technology (VIT), India |
 | 2012 – 2016 | **B.Tech, Electronics and Communication Engineering** | Shri Mata Vaishno Devi University (SMVDU), Jammu, India |
 
 ## Contact
