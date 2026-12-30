@@ -37,7 +37,7 @@ nav { position: sticky; top: 0; z-index: 2; background: var(--band); border-bott
 nav .wrap { display: flex; align-items: center; gap: 24px; }
 nav strong { font-family: "Red Hat Display", system-ui, sans-serif; color: #fff; white-space: nowrap; }
 nav div div { display: flex; overflow-x: auto; margin-left: auto; scrollbar-width: none; }
-nav a { flex: none; color: #d5e0ff; text-decoration: none; padding: 14px 12px; font-size: 16px; }
+nav a { flex: none; color: #d5e0ff; text-decoration: none; padding: 14px 10px; font-size: 16px; }
 nav a:hover { color: #fff; text-decoration: underline; }
 nav a:focus-visible { outline-offset: -4px; }
 
@@ -90,6 +90,13 @@ header h1 { color: #fff; font-size: clamp(38px, 5.6vw, 60px); font-weight: 700; 
 .job li::marker { color: var(--accent); }
 .earlier { margin: 44px 0 20px; font-size: 25px; }
 
+/* Publications and news */
+.lead { font-size: clamp(18px, 2vw, 21px); }
+.news { margin: 0; }
+.news div { display: grid; grid-template-columns: 180px minmax(0, 1fr); gap: 4px 40px; padding-block: 16px; border-top: 1px solid var(--line); }
+.news dt { color: var(--accent); font-weight: 500; }
+.news dd { margin: 0; }
+
 /* Contact */
 footer { background: var(--band); color: #dfe7ff; }
 footer .wrap { padding-block: clamp(48px, 7vw, 80px); }
@@ -97,7 +104,7 @@ footer h2 { color: #fff; margin-bottom: 14px; }
 footer p a { color: #fff; overflow-wrap: anywhere; }
 footer small { display: block; margin-top: 40px; font-size: 14px; color: #b0c2ee; }
 
-@media (max-width: 860px) {
+@media (max-width: 960px) {
   nav strong { display: none; }
   nav div div { margin-inline: -12px; }
   .about, .card { grid-template-columns: minmax(0, 1fr); }
@@ -105,7 +112,7 @@ footer small { display: block; margin-top: 40px; font-size: 14px; color: #b0c2ee
 @media (max-width: 680px) {
   header .wrap { grid-template-columns: minmax(0, 1fr); gap: 24px; }
   .photo { order: -1; width: 212px; padding: 12px; --l: 30px; }
-  .skills, .job { grid-template-columns: minmax(0, 1fr); }
+  .skills, .job, .news div { grid-template-columns: minmax(0, 1fr); }
   .card dl { grid-template-columns: minmax(0, 1fr); gap: 0; }
   .card dd { margin-bottom: 10px; }
 }

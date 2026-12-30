@@ -16,6 +16,14 @@ I design, train and deploy real-time computer vision and deep-learning models fo
 
 I am a software engineer specialising in AI, machine learning and computer vision, and a PhD researcher at Auckland University of Technology. My research develops AI-driven smart-floor and multi-sensor systems for healthcare monitoring. I work across the full stack, from Python data pipelines and models to C/C++ inference modules and firmware. Before my PhD I built software and firmware at Cisco, Texas Instruments and other R&D teams.
 
+## Education
+
+| Years | Degree | University |
+| :--- | :--- | :--- |
+| 2023 – Dec 2026 | **PhD, Engineering, Computer and Mathematical Sciences**<br>AI and Electronic Engineering: smart-floor capacitive sensor systems for healthcare. | Auckland University of Technology (AUT), New Zealand |
+| 2017 – 2019 | **M.Tech, Power Electronics and Drives Systems Engineering** | Vellore Institute of Technology (VIT), India |
+| 2012 – 2016 | **B.Tech, Electronics and Communication Engineering** | Shri Mata Vaishno Devi University (SMVDU), Jammu, India |
+
 ## Technical skills
 
 <img src="images/badges/python.svg" height="28" alt="Python"> <img src="images/badges/cpp.svg" height="28" alt="C++"> <img src="images/badges/pytorch.svg" height="28" alt="PyTorch"> <img src="images/badges/tensorflow.svg" height="28" alt="TensorFlow"> <img src="images/badges/opencv.svg" height="28" alt="OpenCV"> <img src="images/badges/tensorrt.svg" height="28" alt="TensorRT"> <img src="images/badges/docker.svg" height="28" alt="Docker">
@@ -97,13 +105,25 @@ _Jul 2016 – Jul 2017_
 
 - Performed mixed-signal ASIC verification, including noise and frequency-response analysis.
 
-## Education
+## Publications
 
-| Years | Degree | University |
-| :--- | :--- | :--- |
-| 2023 – Dec 2026 | **PhD, Engineering, Computer and Mathematical Sciences**<br>AI and Electronic Engineering: smart-floor capacitive sensor systems for healthcare. | Auckland University of Technology (AUT), New Zealand |
-| 2017 – 2019 | **M.Tech, Power Electronics and Drives Systems Engineering** | Vellore Institute of Technology (VIT), India |
-| 2012 – 2016 | **B.Tech, Electronics and Communication Engineering** | Shri Mata Vaishno Devi University (SMVDU), Jammu, India |
+Publications under review at *IEEE Sensors Journal*.
+
+## Other activities
+
+- **Student mentoring:** Mentor Electrical Engineering students at AUT from Level 5 to final year, one-on-one and in small groups, across engineering mathematics, embedded C, Python, MATLAB and PCB design.
+- **Teaching labs:** Supported AUT labs in network security, basic, analog and digital electronics, and MATLAB programming for master's-level students.
+- **Online tutoring:** Tutored Year 11–13 students in Physics and Mathematics with 121Tutors in 2024.
+- **Lab development:** Co-developed two electronics and power electronics laboratories for testing and product development.
+
+## News
+
+| Date | Update |
+| :--- | :--- |
+| Jul 2025 | Teaching labs for Network Security and for Basic, Analog and Digital Electronics at AUT. |
+| May 2024 | Started as a Peer Mentor for Electrical Engineering students at AUT. |
+| Feb 2024 | Started as a Teaching Assistant at AUT. |
+| 2023 | Began my PhD in AI and Electronic Engineering at AUT. |
 
 ## Contact
 
