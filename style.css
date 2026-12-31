@@ -86,6 +86,10 @@ header h1 { color: #fff; font-size: clamp(38px, 5.6vw, 60px); font-weight: 700; 
 .card dl { display: grid; grid-template-columns: 84px minmax(0, 1fr); gap: 8px 16px; margin: 18px 0; font-size: 16px; line-height: 1.5; }
 .card dt { font-weight: 700; color: var(--head); }
 .card dd { margin: 0; }
+.view { margin: 0; }
+.view video, .view img { display: block; width: 100%; height: auto; pointer-events: none; }
+.card .view { grid-column: 1 / -1; border-top: 1px solid var(--line); }
+.card figcaption { padding: 16px clamp(20px, 3vw, 34px); }
 
 /* Experience and education */
 .job { display: grid; grid-template-columns: 180px minmax(0, 1fr); gap: 4px 40px; padding-block: 26px; border-top: 1px solid var(--line); }
