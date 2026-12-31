@@ -3,35 +3,13 @@
 <head>
 <meta charset="utf-8">
 <title>Multi-sensor recording interface | Sajid Mohammad</title>
-<meta name="description" content="A preview of the multi-sensor recording interface and its AI window, with simulated sensors.">
+<meta name="description" content="A live web view of the multi-sensor recording interface and its AI window, with simulated sensors.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@700&family=Red+Hat+Text:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:wght@400;500;600&family=Red+Hat+Display:wght@700&family=Red+Hat+Text:wght@400;500;700&display=swap">
 <link rel="stylesheet" href="../style.css">
-<style>
-.wrap { max-width: 1320px; }
-.simulated { padding: 9px 16px; background: #ffb81c; color: #111a33; text-align: center; font-weight: 700; }
-header { background: var(--band); }
-header .wrap { display: block; padding-block: 28px 32px; }
-header a { color: #fff; }
-header h1 { margin-top: 14px; font-size: clamp(30px, 4.4vw, 46px); }
-header p { margin-top: 12px; max-width: 70ch; font-size: clamp(17px, 1.8vw, 20px); }
-main { padding-block: 28px 48px; }
-.tabs { display: flex; flex-wrap: wrap; gap: 14px 32px; margin-bottom: 16px; }
-fieldset { margin: 0; padding: 0; border: 0; }
-legend { padding: 0; margin-bottom: 6px; color: var(--soft); font-size: 16px; }
-fieldset div, .controls { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
-button { min-height: 46px; padding: 8px 20px; border: 1.5px solid var(--line); border-radius: 8px; background: var(--alt); color: var(--head); font: inherit; font-weight: 500; cursor: pointer; }
-button:hover { border-color: var(--accent); }
-button[aria-pressed="true"] { background: var(--action); border-color: var(--action); color: #fff; }
-button:focus-visible { outline: 3px solid var(--action); outline-offset: 3px; }
-#words { min-height: 3.2em; max-width: 78ch; margin-bottom: 14px; }
-figure { margin: 0 0 14px; border: 1px solid var(--line); border-radius: 14px; overflow: hidden; background: #eaeef1; }
-figure video, figure img { display: block; width: 100%; height: auto; aspect-ratio: 10 / 7; object-fit: contain; }
-.controls p { color: var(--soft); font-size: 16px; }
-[hidden] { display: none !important; }
-</style>
+<link rel="stylesheet" href="app.css">
 </head>
 <body>
 <p class="simulated">All sensors, the camera and the person are simulated. No participant data is shown.</p>
@@ -39,72 +17,121 @@ figure video, figure img { display: block; width: 100%; height: auto; aspect-rat
   <div class="wrap">
     <a href="../#projects">Back to my projects</a>
     <h1>Multi-sensor recording interface</h1>
-    <p>Records a sensor floor, thermopiles, PIR, WiFi CSI, HTC Vive trackers and a camera, and prepares a clean dataset for human activity recognition.</p>
+    <p>The interface I designed in my PhD work. It records a sensor floor, thermopiles, PIR, WiFi CSI, HTC Vive trackers and a camera, and prepares a clean dataset for human activity recognition.</p>
   </div>
 </header>
 <main class="wrap">
-  <div class="tabs" role="group" aria-label="Pages of the interface">
-    <fieldset><legend>Recording window</legend><div>
-      <button data-page="collection">Collection</button>
-      <button data-page="review">Review</button>
-      <button data-page="overview">Overview</button>
-      <button data-page="setup">Setup</button>
-    </div></fieldset>
-    <fieldset><legend>AI window</legend><div>
-      <button data-page="ai">AI</button>
-    </div></fieldset>
+  <div class="windows" role="group" aria-label="The two windows">
+    <a href="#collection" data-window="recording">Recording window</a>
+    <a href="#ai" data-window="ai">AI window</a>
   </div>
-  <p id="words" aria-live="polite">Choose the sensors, record the empty floor, label the activity with any name, and record all sensors together with the video.</p>
-  <figure>
-    <video id="film" src="record.mp4" poster="record.webp" muted loop playsinline preload="metadata"></video>
-    <img id="still" alt="" hidden>
-  </figure>
-  <div class="controls">
-    <button id="play">Play</button>
-    <button id="full">Full screen</button>
-    <p>This is a preview. The buttons inside the picture work only in the program itself.</p>
+  <p class="about-page" id="words"></p>
+  <noscript><img src="record.webp" alt="The Collection page of the recording window, simulated"></noscript>
+  <div class="app" id="app">
+    <div class="bar">
+      <strong id="name">SmartHome Recording</strong>
+      <nav aria-label="Pages of the recording window" id="pages">
+        <a href="#overview">Overview</a><a href="#collection">Collection</a><a href="#review">Review</a><a href="#setup">Setup</a>
+      </nav>
+      <span id="state"></span>
+    </div>
+
+    <section class="page" id="p-overview" aria-label="Overview" hidden>
+      <h2>The room and its sensors</h2>
+      <div class="overview">
+        <div class="card2">
+          <div class="head"><h3>Room plan, seen from above</h3><button data-v>Move the signs to their real places</button></div>
+          <canvas id="room" role="img" aria-label="Plan of the floor with the sensors around it and a simulated person walking"></canvas>
+          <p class="q">The sensor places in this picture are examples. The number is the COM port.</p>
+        </div>
+        <div class="card2">
+          <div class="head"><h3>What each one measures</h3></div>
+          <div class="sensors" id="sensors"></div>
+          <p class="q" style="margin-top:10px">Pick a sensor to see it on the plan.</p>
+        </div>
+      </div>
+      <div class="card2">
+        <h3>What one recording saves</h3>
+        <dl class="files">
+          <div><dt>[name].csv</dt><dd>All sensor values, one row about every 0.1 s.</dd></div>
+          <div><dt>[name].mp4</dt><dd>The camera video.</dd></div>
+          <div><dt>[name]_frame_times.txt</dt><dd>The time of every video picture.</dd></div>
+          <div><dt>[name]_sensor_age.txt</dt><dd>How old each sensor value is.</dd></div>
+          <div><dt>[name]_all_readings.txt</dt><dd>Every reading of every sensor with its own time.</dd></div>
+          <div><dt>[name]_labels.txt</dt><dd>Participant ID and the activity labels, with their times.</dd></div>
+          <div><dt>[name]_window.avi</dt><dd>A video of this window.</dd></div>
+          <div><dt>clean_dataset</dt><dd>Floor values without background and the checked labels. The AI window opens it.</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <section class="page" id="p-collection" aria-label="Collection">
+      <div class="card2 session">
+        <div class="line">
+          <div><p>Participant ID (a code, not a name)</p><button class="field mono" data-v>P00</button></div>
+          <div><p>CSV file</p><strong>walk1.csv</strong></div>
+          <div><p>Floor background (nobody on the floor)</p><span class="line"><strong>empty_floor, 1:00 min</strong><button data-v>Record 1 min</button><button data-v>Record 2 min</button></span></div>
+          <div class="clock"><b id="clock">00:00:00</b><span>Recording CSV and video</span></div>
+          <button class="dark big" data-v>Stop recording</button>
+        </div>
+        <div class="line" id="choose"><strong>Sensors to record</strong></div>
+      </div>
+      <div class="live">
+        <div class="card2">
+          <div class="head"><span class="key">C</span><h3>Camera</h3><span class="q">recording 30 fps</span></div>
+          <canvas class="cam" id="cam" role="img" aria-label="Simulated camera picture of a person"></canvas>
+          <div class="line" style="margin-top:10px;justify-content:space-between"><span class="mono q">walk1.mp4</span><button data-v>Stop video only, keep the CSV</button></div>
+        </div>
+        <div class="card2">
+          <div class="head"><span class="key">F</span><h3>Sensor floor</h3><span><i class="dot"></i>6 of 6</span></div>
+          <canvas class="map" id="map" role="img" aria-label="Live map of the pressure on the floor"></canvas>
+          <div class="noise" data-v><span>Noise level 150</span><i></i></div>
+        </div>
+        <div class="card2">
+          <div class="head"><h3>Activity label</h3></div>
+          <div class="add"><button class="field" data-v>Type any activity or pose</button><button data-v>Add</button></div>
+          <div class="labels" id="labels"></div>
+          <ul class="log" id="log"></ul>
+          <p class="q">Each label is saved with its time. Any activity name can be added.</p>
+        </div>
+      </div>
+      <div class="low">
+        <div class="card2"><div class="head"><span class="key">T</span><h3>Thermopiles</h3><span><i class="dot"></i>6 of 6</span></div><div class="heat" id="heat"></div></div>
+        <div class="card2"><div class="head"><span class="key">P</span><h3>PIR</h3><span><i class="dot"></i>4 of 4</span></div><canvas id="pir" role="img" aria-label="Four PIR signals"></canvas></div>
+        <div class="card2"><div class="head"><span class="key">W</span><h3>WiFi CSI</h3><span><i class="dot"></i>10 of 10</span></div><div class="csi" id="csi"></div></div>
+        <div class="card2"><div class="head"><span class="key">V</span><h3>HTC Vive</h3><span><i class="dot"></i>on</span></div><p class="mono" id="vive" style="white-space:pre-line"></p></div>
+      </div>
+      <div class="line" style="justify-content:space-between">
+        <label class="tick"><input type="checkbox" id="moving" checked><span><strong>Live pictures and signals</strong></span></label>
+        <label class="tick"><input type="checkbox" checked data-v><span>Also record this window as a video</span></label>
+      </div>
+    </section>
+
+    <section class="page" id="p-review" aria-label="Review" hidden></section>
+
+    <section class="page" id="p-setup" aria-label="Setup" hidden>
+      <div class="line" style="justify-content:space-between"><h2>Setup</h2><button data-v>Show the window of the recording program</button></div>
+      <div class="setup">
+        <div class="card2">
+          <h3>Sensor ports</h3>
+          <div class="line" style="margin:10px 0 6px"><button data-v>COM1 ▾</button><button data-v>PIR ▾</button><button class="blue" data-v>Add port</button><button data-v>Look for ports again</button></div>
+          <p class="q">Every ticked port is recorded in the CSV. The choice is locked while a recording is running.</p>
+          <div class="scroll" tabindex="0" role="region" aria-label="List of sensor ports"><table><thead><tr><th>Record</th><th>Port</th><th>Sensor</th><th>Status</th><th>Show in log</th></tr></thead><tbody id="ports"></tbody></table></div>
+        </div>
+        <div class="stack" style="gap:12px">
+          <div class="card2 stack"><h3>Zero level of the floor</h3><p class="q">Measures the empty floor.</p><div class="line"><button data-v>Calibrate the floor for 3 seconds</button><span class="q">set</span></div></div>
+          <div class="card2 stack"><h3>HTC Vive trackers</h3><p class="q">Three points tell the program where the floor is: the origin, 3.0 m along y, and 3.6 m along x.</p><div class="line"><button data-v>Stop trackers</button><button data-v>Load points</button><button data-v>Reset</button></div></div>
+          <div class="card2 stack"><h3>Saved port settings</h3><div class="line"><button data-v>Save settings</button><button data-v>Load settings</button></div></div>
+          <div class="card2 stack"><h3>Additional files</h3><label class="tick"><input type="checkbox" checked data-v><span>Save every reading of every sensor in [name]_all_readings.txt</span></label></div>
+          <div class="card2 stack"><div class="line" style="justify-content:space-between"><h3>Log</h3><button data-v>Clear</button></div><pre id="lines" aria-label="Simulated messages of the sensors"></pre></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="page" id="p-ai" aria-label="AI window" hidden></section>
   </div>
 </main>
-<script>
-  const pages = {
-    collection: ['Choose the sensors, record the empty floor, label the activity with any name, and record all sensors together with the video.', 'record', true],
-    review: ['Check each recording against its video, correct the activity, remove the background from the floor data, and add the recording to the clean dataset.', 'review', true],
-    overview: ['The room, the sensors, what each one measures, and the files that one recording saves. The sensor places in this picture are examples.', 'overview', false],
-    setup: ['Choose the ports to record, calibrate the floor and start the HTC Vive trackers.', 'setup', false],
-    ai: ['Opens the clean dataset and shows the checked label beside the decision of an AI model. No model is included yet.', 'ai', true]
-  };
-  const get = id => document.getElementById(id), film = get('film'), still = get('still');
-  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const start = () => film.play().catch(() => {});
-  const name = () => { get('play').textContent = film.paused ? 'Play' : 'Pause'; };
-
-  function show() {
-    const wish = location.hash.slice(1), key = pages[wish] ? wish : 'collection';
-    const [words, file, moves] = pages[key];
-    document.querySelectorAll('[data-page]').forEach(b => b.setAttribute('aria-pressed', b.dataset.page === key));
-    get('words').textContent = words;
-    film.pause();
-    film.hidden = get('play').hidden = !moves;
-    still.hidden = moves;
-    if (moves) {
-      film.poster = file + '.webp';
-      film.src = file + '.mp4';
-      film.setAttribute('aria-label', words);
-      if (!calm) start();
-    } else {
-      still.src = file + '.webp';
-      still.alt = words;
-    }
-    name();
-  }
-  document.querySelectorAll('[data-page]').forEach(b => b.addEventListener('click', () => { history.replaceState(null, '', '#' + b.dataset.page); show(); }));
-  get('play').addEventListener('click', () => film.paused ? start() : film.pause());
-  get('full').addEventListener('click', () => document.querySelector('figure').requestFullscreen().catch(() => {}));
-  get('full').hidden = !document.fullscreenEnabled;
-  film.addEventListener('play', name);
-  film.addEventListener('pause', name);
-  addEventListener('hashchange', show);
-  show();
-</script>
+<p class="toast" id="toast" role="status"></p>
+<script src="app.js"></script>
 </body>
 </html>
