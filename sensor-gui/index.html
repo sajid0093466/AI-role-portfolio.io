@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en-NZ">
+<head>
+<meta charset="utf-8">
+<title>Multi-sensor recording interface | Sajid Mohammad</title>
+<meta name="description" content="A preview of the multi-sensor recording interface and its AI window, with simulated sensors.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@700&family=Red+Hat+Text:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="../style.css">
+<style>
+.wrap { max-width: 1320px; }
+.simulated { padding: 9px 16px; background: #ffb81c; color: #111a33; text-align: center; font-weight: 700; }
+header { background: var(--band); }
+header .wrap { display: block; padding-block: 28px 32px; }
+header a { color: #fff; }
+header h1 { margin-top: 14px; font-size: clamp(30px, 4.4vw, 46px); }
+header p { margin-top: 12px; max-width: 70ch; font-size: clamp(17px, 1.8vw, 20px); }
+main { padding-block: 28px 48px; }
+.tabs { display: flex; flex-wrap: wrap; gap: 14px 32px; margin-bottom: 16px; }
+fieldset { margin: 0; padding: 0; border: 0; }
+legend { padding: 0; margin-bottom: 6px; color: var(--soft); font-size: 16px; }
+fieldset div, .controls { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+button { min-height: 46px; padding: 8px 20px; border: 1.5px solid var(--line); border-radius: 8px; background: var(--alt); color: var(--head); font: inherit; font-weight: 500; cursor: pointer; }
+button:hover { border-color: var(--accent); }
+button[aria-pressed="true"] { background: var(--action); border-color: var(--action); color: #fff; }
+button:focus-visible { outline: 3px solid var(--action); outline-offset: 3px; }
+#words { min-height: 3.2em; max-width: 78ch; margin-bottom: 14px; }
+figure { margin: 0 0 14px; border: 1px solid var(--line); border-radius: 14px; overflow: hidden; background: #eaeef1; }
+figure video, figure img { display: block; width: 100%; height: auto; aspect-ratio: 10 / 7; object-fit: contain; }
+.controls p { color: var(--soft); font-size: 16px; }
+[hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<p class="simulated">All sensors, the camera and the person are simulated. No participant data is shown.</p>
+<header>
+  <div class="wrap">
+    <a href="../#projects">Back to my projects</a>
+    <h1>Multi-sensor recording interface</h1>
+    <p>Records a sensor floor, thermopiles, PIR, WiFi CSI, HTC Vive trackers and a camera, and prepares a clean dataset for human activity recognition.</p>
+  </div>
+</header>
+<main class="wrap">
+  <div class="tabs" role="group" aria-label="Pages of the interface">
+    <fieldset><legend>Recording window</legend><div>
+      <button data-page="collection">Collection</button>
+      <button data-page="review">Review</button>
+      <button data-page="overview">Overview</button>
+      <button data-page="setup">Setup</button>
+    </div></fieldset>
+    <fieldset><legend>AI window</legend><div>
+      <button data-page="ai">AI</button>
+    </div></fieldset>
+  </div>
+  <p id="words" aria-live="polite">Choose the sensors, record the empty floor, label the activity with any name, and record all sensors together with the video.</p>
+  <figure>
+    <video id="film" src="record.mp4" poster="record.webp" muted loop playsinline preload="metadata"></video>
+    <img id="still" alt="" hidden>
+  </figure>
+  <div class="controls">
+    <button id="play">Play</button>
+    <button id="full">Full screen</button>
+    <p>This is a preview. The buttons inside the picture work only in the program itself.</p>
+  </div>
+</main>
+<script>
+  const pages = {
+    collection: ['Choose the sensors, record the empty floor, label the activity with any name, and record all sensors together with the video.', 'record', true],
+    review: ['Check each recording against its video, correct the activity, remove the background from the floor data, and add the recording to the clean dataset.', 'review', true],
+    overview: ['The room, the sensors, what each one measures, and the files that one recording saves. The sensor places in this picture are examples.', 'overview', false],
+    setup: ['Choose the ports to record, calibrate the floor and start the HTC Vive trackers.', 'setup', false],
+    ai: ['Opens the clean dataset and shows the checked label beside the decision of an AI model. No model is included yet.', 'ai', true]
+  };
+  const get = id => document.getElementById(id), film = get('film'), still = get('still');
+  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const start = () => film.play().catch(() => {});
+  const name = () => { get('play').textContent = film.paused ? 'Play' : 'Pause'; };
+
+  function show() {
+    const wish = location.hash.slice(1), key = pages[wish] ? wish : 'collection';
+    const [words, file, moves] = pages[key];
+    document.querySelectorAll('[data-page]').forEach(b => b.setAttribute('aria-pressed', b.dataset.page === key));
+    get('words').textContent = words;
+    film.pause();
+    film.hidden = get('play').hidden = !moves;
+    still.hidden = moves;
+    if (moves) {
+      film.poster = file + '.webp';
+      film.src = file + '.mp4';
+      film.setAttribute('aria-label', words);
+      if (!calm) start();
+    } else {
+      still.src = file + '.webp';
+      still.alt = words;
+    }
+    name();
+  }
+  document.querySelectorAll('[data-page]').forEach(b => b.addEventListener('click', () => { history.replaceState(null, '', '#' + b.dataset.page); show(); }));
+  get('play').addEventListener('click', () => film.paused ? start() : film.pause());
+  get('full').addEventListener('click', () => document.querySelector('figure').requestFullscreen().catch(() => {}));
+  get('full').hidden = !document.fullscreenEnabled;
+  film.addEventListener('play', name);
+  film.addEventListener('pause', name);
+  addEventListener('hashchange', show);
+  show();
+</script>
+</body>
+</html>
